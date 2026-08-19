@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Attend - Teacher Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..800&amp;family=Nunito+Sans:wght@400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f5f1ea",
+                        "inverse-surface": "#2e3230",
+                        "on-secondary-fixed-variant": "#4a4538",
+                        "on-primary-fixed": "#002110",
+                        "on-error-container": "#690005",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#554020",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#d8f0de",
+                        "surface-bright": "#faf6f0",
+                        "on-surface": "#2e3230",
+                        "primary-fixed-dim": "#8ecf9e",
+                        "tertiary-container": "#c4a66a",
+                        "outline": "#74796e",
+                        "on-secondary": "#ffffff",
+                        "error": "#b83230",
+                        "primary": "#4a7c59",
+                        "background": "#faf6f0",
+                        "secondary-container": "#f0e8db",
+                        "inverse-on-surface": "#f5f0e8",
+                        "surface": "#faf6f0",
+                        "on-secondary-container": "#5e5548",
+                        "surface-container-high": "#eae6de",
+                        "tertiary-fixed-dim": "#dcc48e",
+                        "on-primary-fixed-variant": "#2a6038",
+                        "surface-container-highest": "#e4e0d8",
+                        "surface-variant": "#e4e0d8",
+                        "secondary": "#6b6358",
+                        "secondary-fixed-dim": "#d4ccbf",
+                        "secondary-fixed": "#f0e8db",
+                        "tertiary-fixed": "#f8e0a8",
+                        "surface-dim": "#dbd7cf",
+                        "on-surface-variant": "#4a4e4a",
+                        "on-tertiary-fixed": "#221a05",
+                        "surface-container": "#f0ece4",
+                        "surface-tint": "#4a7c59",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad8",
+                        "primary-fixed": "#c8e8d0",
+                        "primary-container": "#78a886",
+                        "on-secondary-fixed": "#1e1a13",
+                        "on-tertiary-fixed-variant": "#554020",
+                        "inverse-primary": "#8ecf9e",
+                        "tertiary": "#705c30",
+                        "on-background": "#2e3230",
+                        "outline-variant": "#c4c8bc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Literata", "serif"],
+                        "display": ["Literata", "serif"],
+                        "body": ["Nunito Sans", "sans-serif"],
+                        "label": ["Nunito Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: 'Literata', serif;
+        }
+        /* Custom scrollbar for organic feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-low');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant');
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-body-md bg-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (from JSON Shared Components) -->
+<aside class="hidden md:flex w-64 h-screen fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant/20 flex-col py-6 px-4 z-20">
+<!-- Header -->
+<div class="flex items-center gap-4 mb-10 px-2">
+<div class="w-12 h-12 rounded-xl overflow-hidden shadow-sm shrink-0 bg-surface-container-highest">
+<img alt="Institution Logo" class="w-full h-full object-cover" data-alt="A clean, minimalist logo of an educational institution. The design features an abstract, elegant geometric leaf motif in soft, earthy forest green and warm amber tones. It sits on a smooth cream background. The style is modern, approachable, and highly professional, reflecting a premium learning environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdZN4FAQKqLqFFYQSRSfjlYZS5AEA2k1BGs_g8IMlnUrGfnAdp0jLN9WFcHQ56RdNgqRsmI168_8sUBgtNQppdGkpRFF2R3M_i15z59Jeoj86ik-nUKOM1BVt4JiCSRIS6nSi61rmnGJnfEiKasf5duAiGsFUhsheA52-KAvcritln7Dm3NE6ImR3LttmRb3UTcCLw6QqbUAp7YeF--iy7aYc0HSXWawHurvhiUzf5FbixbN6NgG2Ui2BcQnM_9fnIkJCUZJsol3o"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline text-xl font-semibold text-primary">Terra AI</span>
+<span class="font-body text-sm text-secondary">Premium Classroom</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold transition duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body text-label-lg">Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:text-primary hover:bg-secondary-container/50 rounded-lg transition duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body text-label-lg">Students</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:text-primary hover:bg-secondary-container/50 rounded-lg transition duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-body text-label-lg">Live Feed</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary hover:text-primary hover:bg-secondary-container/50 rounded-lg transition duration-200 ease-in-out cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body text-label-lg">Reports</span>
+</a>
+</nav>
+<!-- CTA Button -->
+<div class="mb-6 px-2">
+<button class="w-full bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-body font-bold py-3 px-4 rounded-xl shadow-[0_4px_20px_rgba(46,50,48,0.06)] transition-all duration-200 ease-in-out active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_circle</span>
+                Start Session
+            </button>
+</div>
+<!-- Footer Tabs -->
+<div class="flex flex-col gap-1 border-t border-outline-variant/20 pt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:text-primary hover:bg-secondary-container/50 rounded-lg transition duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body text-sm">Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:text-error hover:bg-error-container/50 rounded-lg transition duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 h-full overflow-y-auto overflow-x-hidden relative">
+<!-- Ambient Background Element -->
+<div class="absolute top-0 right-0 w-[800px] h-[600px] bg-tertiary-container/10 rounded-full blur-3xl -z-10 pointer-events-none transform translate-x-1/3 -translate-y-1/3"></div>
+<div class="max-w-7xl mx-auto px-6 py-10 lg:px-12 flex flex-col gap-10">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-4">
+<div>
+<h1 class="font-headline text-4xl font-bold text-on-surface mb-2 tracking-tight">Good Morning, Professor</h1>
+<p class="font-body text-lg text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                        Tuesday, October 24 <span class="mx-2">•</span> 8:45 AM
+                    </p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-lowest py-2 px-4 rounded-full shadow-[0_4px_20px_rgba(46,50,48,0.04)] border border-outline-variant/10">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-body text-sm font-semibold text-primary">System Online</span>
+</div>
+</header>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.06)] border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+</div>
+<span class="flex items-center gap-1 text-sm font-bold text-primary bg-primary-container/30 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +12%
+                        </span>
+</div>
+<div>
+<p class="font-body text-secondary mb-1">Total Sessions</p>
+<h2 class="font-headline text-3xl font-bold text-on-surface">142</h2>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.06)] border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<span class="flex items-center gap-1 text-sm font-bold text-secondary bg-surface-container px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-sm">horizontal_rule</span>
+                            Stable
+                        </span>
+</div>
+<div>
+<p class="font-body text-secondary mb-1">Registered Students</p>
+<h2 class="font-headline text-3xl font-bold text-on-surface">318</h2>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_4px_20px_rgba(46,50,48,0.06)] border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300 group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+</div>
+<div>
+<p class="font-body text-secondary mb-1">Active Subjects</p>
+<h2 class="font-headline text-3xl font-bold text-on-surface">5</h2>
+</div>
+</div>
+</section>
+<!-- Main Interactive Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Quick Start Module (Spans 2 columns) -->
+<div class="lg:col-span-2 relative overflow-hidden bg-surface-container-lowest rounded-[2rem] shadow-[0_4px_20px_rgba(46,50,48,0.06)] border border-outline-variant/10 flex flex-col">
+<!-- Subtle background decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-0 translate-x-1/2 -translate-y-1/4 pointer-events-none"></div>
+<div class="p-8 relative z-10 flex-1 flex flex-col">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl">bolt</span>
+<h2 class="font-headline text-2xl font-bold text-on-surface">Quick Start</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1">
+<!-- Input Group 1 -->
+<div class="flex flex-col gap-2">
+<label class="font-body text-sm font-bold text-on-surface-variant">Select Subject</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface font-body p-4 rounded-xl border-2 border-transparent focus:border-primary focus:ring-0 outline-none cursor-pointer">
+<option disabled="" selected="" value="">Choose a subject...</option>
+<option value="cs101">CS101: Intro to Computer Science</option>
+<option value="bio202">BIO202: Advanced Genetics</option>
+<option value="art305">ART305: Modern Art History</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Input Group 2 -->
+<div class="flex flex-col gap-2">
+<label class="font-body text-sm font-bold text-on-surface-variant">Class Slot</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface font-body p-4 rounded-xl border-2 border-transparent focus:border-primary focus:ring-0 outline-none cursor-pointer">
+<option disabled="" selected="" value="">Select time slot...</option>
+<option value="9am">09:00 AM - 10:30 AM (Room A1)</option>
+<option value="11am">11:00 AM - 12:30 PM (Room B4)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="mt-10 pt-8 border-t border-outline-variant/20 flex justify-end">
+<button class="w-full md:w-auto bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-headline text-lg font-bold py-4 px-8 rounded-2xl shadow-sm transition-all duration-300 ease-out hover:shadow-md hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-3 group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-12 transition-transform">videocam</span>
+                                Launch Camera
+                            </button>
+</div>
+</div>
+</div>
+<!-- Recent Activity Sidebar -->
+<div class="lg:col-span-1 bg-surface-container-lowest rounded-[2rem] shadow-[0_4px_20px_rgba(46,50,48,0.06)] border border-outline-variant/10 p-6 flex flex-col h-[500px]">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline text-xl font-bold text-on-surface">Recent Activity</h2>
+<button class="text-primary hover:text-on-primary-fixed-variant text-sm font-bold transition-colors">View All</button>
+</div>
+<!-- Activity List -->
+<div class="flex-1 overflow-y-auto pr-2 space-y-4">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-dim shrink-0">
+<img alt="Student profile" class="w-full h-full object-cover" data-alt="A portrait photography shot of a young adult university student with short dark hair, wearing a warm mustard yellow sweater. The background is a softly blurred modern academic hallway with warm ambient lighting. The overall mood is approachable, focused, and fits a high-end educational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5PqNj4rABd1l-YcdyEBjdg6MPsirUZx5eSDFzxZXOAHZmIj7Q0MMUoee-vhVCEW0hQ2-WV9b8Ol_en-L4cMgfxSVZlNAYgNa51VDYw8B4tYGRHt4iM7VqO89lzzltjrWmnLTwB4vb43WpGW94WPms_o-hURgoNj6jG0tPs2vBMrnhSRslQuNS8Da4cXrA5lDggiSbXeaPGKWrfRigD1HhV3sEq-ymYs7aJb6mDfTWQVjHPfIbtXzBQ_KZZ75YpzjipQmXpIX9teg"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body font-bold text-on-surface truncate group-hover:text-primary transition-colors">Marcus Johnson</p>
+<p class="font-body text-xs text-secondary truncate">CS101 • 08:42 AM</p>
+</div>
+<div class="shrink-0 bg-primary-container text-on-primary-container text-xs font-bold px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                Present
+                            </div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-dim shrink-0">
+<img alt="Student profile" class="w-full h-full object-cover" data-alt="A close-up portrait of a young female university student with curly hair, wearing a neutral cream-colored blouse. She is positioned against a subtle, out-of-focus background of library bookshelves. The lighting is soft, warm, and natural, maintaining an earthy and professional academic feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvF1h9Yk3OibFMzKcTKtBN-87pu1QH848gBuHelcnkZCdV8DP-hWk8ovM65JRLbkMnd1eWMsaJXKZ_qs7zTUaqlhWrThL61nxHgWTKv2WOCIhVcOwE0DrJoniidm_vJYk9a8qJ3QJ1BGPOZZzhlmDl0LiR_JJo-Vuy7CqcGbFCvHdCIRd-oLSGbqKVfzgT3-TuBJLsi_gII1t8jrIGSkXUrZ9BtkSlxek2kTG8en6oj7MsG2PAA8RgviA82PDHo0E4P2NABKcvzd4"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body font-bold text-on-surface truncate group-hover:text-primary transition-colors">Elena Rodriguez</p>
+<p class="font-body text-xs text-secondary truncate">CS101 • 08:46 AM</p>
+</div>
+<div class="shrink-0 bg-tertiary-container text-on-tertiary-container text-xs font-bold px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                Late
+                            </div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-dim shrink-0 flex items-center justify-center text-secondary font-bold text-lg">
+                                SC
+                            </div>
+<div class="flex-1 min-w-0">
+<p class="font-body font-bold text-on-surface truncate group-hover:text-primary transition-colors">Samuel Chen</p>
+<p class="font-body text-xs text-secondary truncate">BIO202 • Yesterday</p>
+</div>
+<div class="shrink-0 bg-error-container text-on-error-container text-xs font-bold px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+                                Absent
+                            </div>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-dim shrink-0">
+<img alt="Student profile" class="w-full h-full object-cover" data-alt="A candid, warm portrait of a male college student wearing glasses and a dark green jacket. The background features soft, dappled sunlight filtering through trees on a campus quad. The image has a natural, earthy color palette, emphasizing grounded warmth and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd_t73YbOHqHdTB3mNtvI-SaG8t6CXxW4jfKjoDI4KD04Ler52Tn073vTu-XoRH1OWUz7kHaZR164rg3HkP8ZhBqsIbhMypgq5VkKMm2n8NBNQAOZhrjRJYa-z9vCTDnorGFx6wPIJxU13Ca1LGJRgLNuuo0kztoUOnZBkrGxMXT-3GjsE7GAwfsF7OdHFGzwJWIOT2nTuEISg1a8QJJgv1Oyfo6-bX4e9SMBmtXE53VY5FyLuW9cVeTsUSVWt5pU2ykptqh8PvLY"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body font-bold text-on-surface truncate group-hover:text-primary transition-colors">David Smith</p>
+<p class="font-body text-xs text-secondary truncate">CS101 • 08:40 AM</p>
+</div>
+<div class="shrink-0 bg-primary-container text-on-primary-container text-xs font-bold px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                Present
+                            </div>
+</div>
+</div>
+<!-- Decorative bottom fade -->
+<div class="absolute bottom-6 left-6 right-6 h-12 bg-gradient-to-t from-surface-container-lowest to-transparent pointer-events-none"></div>
+</div>
+</section>
+</div>
+</main>
+<!-- Micro-interaction script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const selects = document.querySelectorAll('select');
+            selects.forEach(select => {
+                select.addEventListener('change', (e) => {
+                    // Small visual feedback when a selection is made
+                    const wrapper = e.target.parentElement.parentElement;
+                    wrapper.classList.add('scale-[0.98]', 'transition-transform');
+                    setTimeout(() => {
+                        wrapper.classList.remove('scale-[0.98]');
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body></html>
