@@ -21,3 +21,11 @@ __pycache__/
 # OS generated
 .DS_Store
 Thumbs.db
+
+# Ignored extras
+*.docx
+*.md
+*.whl
+*.db
+backend/uploads/
+stitch_designs/
