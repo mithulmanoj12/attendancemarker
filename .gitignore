@@ -22,10 +22,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Ignored extras
-*.docx
-*.md
-*.whl
-*.db
-backend/uploads/
-stitch_designs/
+# Ignore requested files
+Project_Report_TOC.docx
+zip_project.py
